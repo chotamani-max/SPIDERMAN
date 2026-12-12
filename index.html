@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spider-Man 3D: Open City</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="glCanvas"></canvas>
+  <canvas id="hudCanvas"></canvas>
+
+  <!-- Top Left Telemetry -->
+  <div id="topLeftHud" class="hud-panel">
+    <div class="brand-row">
+      <span class="spider-badge">SPIDER-MAN 3D</span>
+      <span id="statePill" class="state-pill">GROUND</span>
+    </div>
+    <div class="stats-grid">
+      <div class="stat"><span class="label">SCORE</span><span id="scoreVal" class="val">0</span></div>
+      <div class="stat"><span class="label">TOKENS</span><span id="tokenVal" class="val">0 / 25</span></div>
+      <div class="stat"><span class="label">ALTITUDE</span><span id="altVal" class="val">0 m</span></div>
+      <div class="stat"><span class="label">SPEED</span><span id="speedVal" class="val">0 km/h</span></div>
+    </div>
+    <div id="missionBox" class="mission-box hidden">
+      <div id="missionTitle" class="mission-title"></div>
+      <div id="missionDesc" class="mission-desc"></div>
+      <div id="missionTimer" class="mission-timer"></div>
+    </div>
+  </div>
+
+  <!-- Top Right Quick Actions -->
+  <div id="topRightHud" class="hud-panel compact">
+    <button id="timeBtn" class="hud-btn" title="Cycle Time of Day (T)">☀ Day (T)</button>
+    <button id="muteBtn" class="hud-btn" title="Mute Audio (M)">🔊 Sound (M)</button>
+    <button id="helpBtn" class="hud-btn" title="Toggle Controls (H)">❓ Controls (H)</button>
+  </div>
+
+  <!-- Interaction Prompt & Toasts -->
+  <div id="interactPrompt" class="prompt-pill hidden"></div>
+  <div id="toastBox" class="toast-pill hidden"></div>
+
+  <!-- NPC Dialog Banner -->
+  <div id="dialogBox" class="dialog-box hidden">
+    <div id="dialogSpeaker" class="dialog-speaker"></div>
+    <div id="dialogText" class="dialog-text"></div>
+  </div>
+
+  <!-- Controls Hint Panel -->
+  <div id="controlsPanel" class="controls-panel">
+    <div class="controls-title">CONTROLS</div>
+    <ul>
+      <li><b>W A S D</b> — Move / Climb Walls</li>
+      <li><b>Shift</b> — Sprint / Fast Wall-Run</li>
+      <li><b>Space</b> — Jump (Hold to Charge) / Wall-Jump / Swing Boost</li>
+      <li><b>Left Click / Q</b> — Hold to Web-Swing</li>
+      <li><b>Right Click / F</b> — Web-Zip to Wall or Roof</li>
+      <li><b>E</b> — Talk to NPC / Web-Strike Thugs</li>
+      <li><b>V</b> — Shoot Web-Ball</li>
+      <li><b>C / Ctrl</b> — Air Dive / Drop from Wall</li>
+      <li><b>T / M / H</b> — Time of Day / Mute / Hide Help</li>
+    </ul>
+  </div>
+
+  <!-- Start / Pause Overlay -->
+  <div id="startOverlay" class="overlay">
+    <div class="overlay-card">
+      <div class="overlay-tag">OPEN-WORLD 3D SANDBOX</div>
+      <h1>SPIDER-MAN 3D</h1>
+      <p>Climb towering skyscrapers, crawl around corners onto rooftops, web-swing through traffic, collect Spider Tokens, and help citizens &amp; NPCs across the open city.</p>
+      <div class="overlay-highlights">
+        <div><span>🧗</span> Seamless 360° Building Climbing &amp; Corner Wrapping</div>
+        <div><span>🕸️</span> Physics Web-Swinging &amp; Targeted Web-Zip</div>
+        <div><span>🏙️</span> 9×9 Open City, Central Park, Skybridges &amp; Crane</div>
+        <div><span>👥</span> Reacting Citizens, Traffic, Quests &amp; Street Crimes</div>
+      </div>
+      <button id="playBtn" class="play-btn">CLICK TO SWING &amp; CLIMB</button>
+      <div class="overlay-sub">Pointer Lock enabled on click • Press <b>ESC</b> to pause • Press <b>T</b> for Sunset / Night</div>
+    </div>
+  </div>
+
+  <script defer src="src/math.js"></script>
+  <script defer src="src/webgl.js"></script>
+  <script defer src="src/world.js"></script>
+  <script defer src="src/player.js"></script>
+  <script defer src="src/audio.js"></script>
+  <script defer src="src/npc.js"></script>
+  <script defer src="src/main.js"></script>
+</body>
+</html>
